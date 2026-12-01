@@ -1,5 +1,32 @@
 [
   {
+    "id": "wavefunction-lab",
+    "type": "note",
+    "date": "2026-12-01",
+    "title": {
+      "zh": "波函数小实验室：从图像到公式",
+      "en": "Wavefunction Lab: From Plots to Equations"
+    },
+    "excerpt": {
+      "zh": "拖动参数，观察波函数、概率密度与能量的变化。五个互动实验、逐步推导和八道小题，把直观图像与计算过程连接起来。",
+      "en": "Explore wavefunctions, probability densities and energies through five interactive experiments, step-by-step derivations and eight short exercises. The lab and its PDF guide are in Chinese."
+    },
+    "body": {
+      "zh": "学习波函数，可以从一个具体问题开始：改变一个条件，图像会怎样变化？这个小实验室把波形、概率和公式放在一起，适合大学物理的初次学习与复习。\n\n## 先认识三个量\n\n进入实验之前，先区分波函数 ψ、概率密度 |ψ|² 与区间概率。页面用同一组曲线展示它们的关系，再通过可调整的区间阴影，把积分与曲线下面积联系起来。\n\n## 五个可以动手的实验\n\n- 无限深势阱：改变量子数与势阱宽度，观察波形、节点和能量，并选择区间查看概率。\n- 叠加与相位：分别调整相对相位和整体相位，对照复振幅的实部、虚部以及概率密度；也可以播放放慢的相位演示。\n- 有限深势阱：调整束缚强度，观察基态在阱外的尾部和对应概率。\n- 势垒隧穿：改变入射能量比与势垒宽度，比较透射率和反射率。\n- 谐振子：切换不同量子数，观察波函数、概率密度及等间隔能级。\n\n每个实验都配有一个观察问题。可以先猜测变化，再拖动参数核对，最后回到公式解释原因。这里选取的是常见教学示例，具体学习范围以课程讲义为准。\n\n## 把每一步计算接起来\n\n归一化、无限深势阱、区间概率和谐振子基态的推导可以逐步展开。每一步同时说明运算目的与公式变形，遇到卡点时可以停留在当前这一行，也可以展开全部进行对照。\n\n八道练习覆盖复数模平方、归一化、概率积分、能量尺度及模型理解。每题有提示、即时核对和解析，答对进度只保存在当前浏览器中。\n\n## 一起讨论，也能离线复习\n\n页面右上角的“分享链接”会保留当前模型和参数。讨论某一幅图时，可以把这一刻的实验设置分享出去，让对方从相同条件开始观察。\n\n配套的 24 页中文 PDF 手册包含图解、完整例题、模型比较、练习解析与速查页，可以下载后离线阅读。建议先从无限深势阱的前两个量子态开始，再沿着归一化与区间概率的推导慢慢往下学。",
+      "en": "A concrete question is a useful starting point for learning wavefunctions: how does the plot change when one condition changes? This small lab brings waveforms, probabilities and equations together for introductory university physics and revision. The interactive interface and the accompanying 24-page PDF guide are in Chinese; this page provides an English overview.\n\n## Begin with three quantities\n\nBefore experimenting, distinguish the wavefunction ψ, probability density |ψ|² and probability over an interval. Paired plots show their relationship, while adjustable shaded intervals connect integration with the area beneath a density curve.\n\n## Five experiments to explore\n\n- Infinite square well: change the quantum number and well width, inspect nodes and energy, and select an interval to read its probability.\n- Superposition and phase: adjust relative and global phase separately, compare the real and imaginary amplitudes with the density, or play a slowed phase demonstration.\n- Finite square well: adjust confinement strength and inspect the ground-state tails and probability outside the well.\n- Barrier tunnelling: change the incident energy ratio and barrier width, then compare transmission and reflection.\n- Harmonic oscillator: switch quantum numbers and inspect wavefunctions, densities and equally spaced energy levels.\n\nEach experiment includes an observation prompt. Predict a change, move a control to check it, and return to the equation to explain what happened. These are common teaching examples; the course notes determine the relevant syllabus.\n\n## Follow the calculation one step at a time\n\nDerivations for normalization, the infinite square well, interval probability and the oscillator ground state unfold incrementally. Each step explains both its purpose and the algebra, so a difficult line can be examined on its own or alongside the complete derivation.\n\nEight short exercises cover complex modulus squared, normalization, probability integrals, energy scales and model interpretation. Hints, immediate answer checks and explanations are available. Correct-answer progress stays in the current browser.\n\n## Discuss a setting or study offline\n\nThe Share link button preserves the current model and parameter settings. Sharing a particular plot lets another reader start from the same conditions.\n\nThe downloadable Chinese PDF contains illustrated explanations, worked examples, model comparisons, exercise solutions and a quick-reference page. A useful first route is to compare the first two states of the infinite square well, then follow the normalization and interval-probability derivations."
+    },
+    "tags": [
+      "Quantum Physics",
+      "Wavefunction",
+      "Interactive",
+      "Learning"
+    ],
+    "interactive": {
+      "path": "experiments/wavefunction/index.html",
+      "download": "experiments/wavefunction/assets/wavefunction-guide.pdf"
+    }
+  },
+  {
     "id": "nonlinear-scattering-notes",
     "type": "note",
     "date": "2025-09-21",

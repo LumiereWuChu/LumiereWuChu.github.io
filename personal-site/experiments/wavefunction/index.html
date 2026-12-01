@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#77628c">
+  <meta name="description" content="拖动滑块，看见波函数、概率与相位如何变化。配有逐步推导、自测和图解手册的大学物理小实验室。">
+  <link rel="canonical" href="https://lumierewuchu.github.io/experiments/wavefunction/index.html">
+  <meta property="og:title" content="波函数小实验室 · 把波函数一点点读懂">
+  <meta property="og:description" content="从一条波形到一道例题：亲手调参数，慢慢看懂概率、势阱、隧穿与相位。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lumierewuchu.github.io/experiments/wavefunction/index.html">
+  <title>波函数小实验室 · 把波函数一点点读懂</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lab">跳到互动实验</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="波函数小实验室首页"><span class="brand-symbol" aria-hidden="true">ψ</span><span>波函数<span class="brand-light">小实验室</span></span></a>
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#learn">先看懂</a><a href="#lab">动手实验</a><a href="#derive">跟着推导</a><a href="#practice">练一练</a>
+      </nav>
+      <button class="share-button" id="share-button" type="button" aria-label="复制网站链接以分享">分享链接</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><a class="journal-return" href="../../zh/journal/wavefunction-lab/index.html">Lumière · 返回研究手记</a></p>
+        <p class="hero-audience">给正在学物理的你</p>
+        <h1 id="hero-title">把波函数，<br><span>一点点读懂。</span></h1>
+        <p class="hero-description">先拖动，看看有什么变化。<br>再把每一行公式，慢慢算清楚。</p>
+        <div class="hero-actions"><a class="button primary" href="#lab">开始动手</a><a class="text-link" href="#learn">先认识三个概念</a></div>
+        <p class="hero-note">不赶进度。你可以从任何一个问题开始。</p>
+      </div>
+      <div class="hero-preview" aria-label="无限深势阱基态的波函数和概率密度预览">
+        <div class="preview-heading"><span class="soft-label">一个波函数，两种读法</span><span class="formula-badge">n = 1</span></div>
+        <div id="hero-wave"></div>
+        <div class="preview-foot"><span class="legend purple">波函数 ψ</span><span class="legend rose">概率密度 |ψ|²</span><span>阴影面积 = 概率</span></div>
+      </div>
+    </section>
+
+    <section id="learn" class="learn-section wrap" aria-labelledby="learn-title">
+      <div class="section-heading"><div><p class="eyebrow">先分清，后面的路会顺很多</p><h2 id="learn-title">三个量，各司其职。</h2></div><p>“长得像一条波”只是开始。<br>真正要读懂的是它怎样预测测量结果。</p></div>
+      <div id="concept-cards" class="concept-grid"></div>
+      <div class="concept-bridge"><span class="small-psi" aria-hidden="true">ψ</span><p><strong>做题的一条主线：</strong>看势能与边界，求波函数；取模平方，得到概率密度；对目标区间积分，才得到概率。</p></div>
+    </section>
+
+    <section id="lab" class="lab-section" aria-labelledby="lab-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">亲手改变一个条件</p><h2 id="lab-title">让公式，动起来。</h2></div><p>每个滑块都对应一个明确的物理量。<br>改一个参数，先猜结果，再看曲线。</p></div>
+        <div class="model-tabs" role="tablist" aria-label="选择实验模型">
+          <button role="tab" id="tab-well" aria-controls="experiment" aria-selected="true" data-model="well" type="button">无限深势阱</button>
+          <button role="tab" id="tab-coherent" aria-controls="experiment" aria-selected="false" data-model="coherent" type="button" tabindex="-1">叠加与相位</button>
+          <button role="tab" id="tab-finite" aria-controls="experiment" aria-selected="false" data-model="finite" type="button" tabindex="-1">有限深势阱</button>
+          <button role="tab" id="tab-barrier" aria-controls="experiment" aria-selected="false" data-model="barrier" type="button" tabindex="-1">势垒隧穿</button>
+          <button role="tab" id="tab-oscillator" aria-controls="experiment" aria-selected="false" data-model="oscillator" type="button" tabindex="-1">谐振子</button>
+        </div>
+        <div id="experiment" class="experiment" role="tabpanel" aria-labelledby="tab-well">
+          <div class="experiment-intro"><div><h3 id="model-title"></h3><p id="model-intro"></p></div><button id="reset-model" class="quiet-button" type="button">恢复初始状态</button></div>
+          <div class="experiment-grid">
+            <div class="plot-workspace"><div id="charts"></div><p class="plot-footnote" id="plot-footnote"></p></div>
+            <aside class="control-workspace" aria-label="实验参数"><div id="controls"></div><div class="observation"><span>试着观察</span><p id="observation"></p></div></aside>
+          </div>
+          <div id="metrics" class="metrics" aria-live="off"></div>
+          <div class="model-explanation"><div><p class="eyebrow">这背后的公式</p><div id="model-math" class="math-scroll"></div></div><p id="model-note"></p></div>
+        </div>
+        <p class="scope-note">这些是大学物理中的常见示例，具体模型范围以课程讲义为准。所有曲线由相应解析表达式或数值解实时计算。</p>
+      </div>
+    </section>
+
+    <section id="derive" class="derive-section wrap" aria-labelledby="derive-title">
+      <div class="section-heading"><div><p class="eyebrow">把等号之间的路补齐</p><h2 id="derive-title">这一行，是怎么来的？</h2></div><p>先看目的，再看运算。<br>每次只向前走一步。</p></div>
+      <div id="derivation-tabs" class="derivation-tabs" aria-label="选择推导"></div>
+      <article class="derivation-card"><div class="derivation-header"><div><h3 id="derivation-title"></h3><p id="derivation-subtitle"></p></div><span id="derivation-progress" class="soft-label"></span></div><div id="derivation-steps"></div><div class="derivation-actions"><button id="next-step" class="button primary" type="button">下一步</button><button id="all-steps" class="quiet-button" type="button">展开全部</button><button id="restart-steps" class="quiet-button" type="button">从头看</button></div></article>
+    </section>
+
+    <section id="practice" class="practice-section wrap" aria-labelledby="practice-title">
+      <div class="section-heading"><div><p class="eyebrow">不用计时，先讲清为什么</p><h2 id="practice-title">会一点，就试一点。</h2></div><p id="practice-count">8 道小题，找到具体卡点。</p></div>
+      <div class="practice-layout"><div class="practice-sidebar"><p>随时换一道题</p><div id="question-nav" class="question-nav"></div><div class="practice-progress"><div id="practice-progress-bar"></div></div><p class="small-muted">进度只记在你当前的浏览器里。</p></div><article id="question-card" class="question-card" aria-label="自测题"></article></div>
+    </section>
+
+    <section id="guide" class="guide-section wrap" aria-labelledby="guide-title">
+      <div class="guide-main"><div class="guide-book" aria-hidden="true"><span>ψ</span><small>从图像<br>到解题</small></div><div><p class="eyebrow">想离线读，或和朋友一起算</p><h2 id="guide-title">把这一份理解，带走。</h2><p>24 页图解手册，包含完整例题、模型比较、练习解析与一页速查。</p><a href="./assets/wavefunction-guide.pdf" download="波函数_图解学习手册.pdf" class="button primary">下载 PDF 手册</a></div></div>
+      <details class="source-details"><summary>资料来源与适用范围</summary><p>本实验室讨论一维、非相对论、单粒子、常质量模型。理想散射平面波使用概率流之比；不能照搬束缚态的全空间归一化。以下资料用于核对概念与公式：</p><div id="sources" class="sources"></div></details>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap"><a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true">ψ</span><span>波函数小实验室</span></a><p>从一个小问题开始，慢慢弄明白。</p><a class="journal-return" href="../../zh/journal/wavefunction-lab/index.html">返回研究手记</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="share-dialog"><h3>复制链接，分享给朋友</h3><p>打开链接即可使用这个小实验室。</p><input id="share-url" readonly aria-label="网站链接"><form method="dialog"><button class="button primary">完成</button></form></dialog>
+  <noscript><div class="noscript">互动实验需要浏览器启用 JavaScript。你也可以先<a href="./assets/wavefunction-guide.pdf">阅读 PDF 手册</a>。</div></noscript>
+</body>
+</html>

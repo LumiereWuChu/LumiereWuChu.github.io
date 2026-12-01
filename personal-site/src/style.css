@@ -69,3 +69,6 @@
 .prose .article-figure figcaption{font-size:14px;line-height:1.65;color:var(--muted);text-align:center;margin-top:14px;overflow-wrap:anywhere}
 .prose>blockquote:first-child{font-size:14px;line-height:1.8;padding:16px 20px;background:#edf1e9;border-left:2px solid var(--green);margin-bottom:2rem}
 .prose p{overflow-wrap:anywhere}
+
+/* Resource links for interactive research notes. */
+.interactive-entry-actions{flex-wrap:wrap;margin:28px 0 38px;gap:14px}
