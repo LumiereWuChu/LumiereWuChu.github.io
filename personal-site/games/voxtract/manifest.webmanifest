@@ -1,0 +1,25 @@
+{
+  "name": "VoxTract 声道私教",
+  "short_name": "VoxTract",
+  "description": "视唱练耳、声道切面可视化、口腔姿态监测与多模态 AI 声乐私教",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

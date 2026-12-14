@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games &amp; Interactive Works · Chu Wu / Lumière</title>
+  <meta name="description" content="Lumière Games & interactive audio experiments — featuring VoxTract real-time vocal tract visualizer & ear-training coach." />
+  <link rel="alternate" hreflang="zh-CN" href="https://lumierewuchu.github.io/zh/games/index.html" />
+  <link rel="icon" href="../../assets/favicon.svg" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <style>
+    /* Scoped helpers for the game showcase stage without overriding style.css core tokens */
+    .games-fallback-shell {
+      font-family: var(--sans, Arial, "PingFang SC", "Microsoft YaHei", sans-serif);
+      color: var(--ink, #20312d);
+      background: var(--paper, #f8f9f6);
+    }
+    .voxtract-visual {
+      background: #13221f;
+      color: #f3f5eb;
+      min-height: 290px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .voxtract-visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(243, 245, 235, 0.72);
+      position: relative;
+      z-index: 1;
+    }
+    .voxtract-visual-art {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 8px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .voxtract-visual-art svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+    .voxtract-visual-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(243, 245, 235, 0.78);
+      position: relative;
+      z-index: 1;
+    }
+    .game-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: 20px;
+    }
+    .copy-share-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line, #dce2d9);
+      color: var(--ink, #20312d);
+      padding: 10px 16px;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .copy-share-btn:hover {
+      background: #ffffff;
+      border-color: var(--green, #3c5848);
+    }
+    .copy-feedback {
+      font-size: 12.5px;
+      color: var(--green, #3c5848);
+      min-height: 1.2em;
+      margin-top: 8px;
+    }
+    .game-stage-card {
+      border: 1px solid var(--line, #dce2d9);
+      background: #ffffff;
+      padding: 28px;
+    }
+    .game-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line, #dce2d9);
+    }
+    .game-stage-meta {
+      font-size: 13px;
+      color: var(--muted, #66716a);
+    }
+    .game-iframe-shell {
+      border: 1px solid #20312d;
+      background: #111315;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .game-iframe {
+      display: block;
+      width: 100%;
+      height: 740px;
+      border: 0;
+      background: #111315;
+    }
+    .game-invite-panel {
+      background: #13221f;
+      color: #f3f5eb;
+      padding: 36px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .game-invite-panel h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif, Georgia, "Noto Serif SC", serif);
+      font-size: 24px;
+      font-weight: 500;
+      color: #f3f5eb;
+    }
+    .game-invite-panel p {
+      margin: 0;
+      max-width: 560px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(243, 245, 235, 0.78);
+    }
+    .game-invite-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .game-launch-light {
+      appearance: none;
+      border: 0;
+      background: #e0e9c6;
+      color: #13221f;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .game-launch-light:hover {
+      background: #edf3d8;
+    }
+    @media (max-width: 768px) {
+      .game-stage-card {
+        padding: 16px;
+      }
+      .game-iframe {
+        height: 780px;
+      }
+      .game-invite-panel {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body class="games-fallback-shell" data-locale="en">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Lumière Home">Lumière<span class="brand-star">✳</span></a>
+    <div class="nav-wrap">
+      <nav id="main-nav" aria-label="Primary Navigation">
+        <a href="../index.html">Home</a>
+        <a href="../research/index.html">Research</a>
+        <a href="../journal/index.html">Journal</a>
+        <a href="../atelier/index.html" aria-current="page">Atelier</a>
+        <a href="../about/index.html">About</a>
+      </nav>
+      <a class="language-switch" href="../../zh/games/index.html">◎ 中文</a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-heading">
+      <span class="eyebrow">OUTSIDE THE LAB · GAMES</span>
+      <h1>Sound, physics, and playable curiosities.</h1>
+      <p>Outside photonic computing research, this corner collects interactive experiments, vocal instruments, and browser-ready games.</p>
+    </header>
+
+    <nav class="collection-nav" aria-label="Games navigation">
+      <a href="#voxtract">VoxTract Studio</a>
+      <a href="#preview-stage">Inline Sandbox</a>
+      <a href="#more-games">More Experiments</a>
+      <a href="../atelier/index.html">← Back to Atelier</a>
+    </nav>
+
+    <section class="collection-section" id="voxtract">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">VOCAL STUDIO &amp; EAR TRAINING</span>
+          <h2>VoxTract — Vocal Tract &amp; Ear Studio</h2>
+        </div>
+        <a class="text-link" href="../../games/voxtract/?lang=en">Open fullscreen app</a>
+      </div>
+
+      <article class="project-card featured">
+        <div class="project-visual voxtract-visual">
+          <div class="voxtract-visual-top">
+            <span>2D MRI · 3D X-RAY · WEB AUDIO</span>
+            <span>INTERACTIVE</span>
+          </div>
+          <div class="voxtract-visual-art" aria-hidden="true">
+            <svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="voxGlowEn" cx="56%" cy="52%" r="48%">
+                  <stop offset="0%" stop-color="#e8a84c" stop-opacity="0.45" />
+                  <stop offset="65%" stop-color="#dce8bc" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#13221f" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="176" cy="108" r="92" fill="url(#voxGlowEn)" />
+              <path d="M110 185C108 154 96 132 98 92C100 44 134 22 178 24C212 26 232 50 232 76C232 88 244 96 244 106C244 114 234 118 232 126C236 132 232 142 224 146C228 156 222 170 202 174C186 177 174 176 168 188" stroke="#dce8bc" stroke-opacity="0.62" stroke-width="1.6" />
+              <path d="M168 184C166 156 166 132 162 114C158 96 172 86 194 86C212 86 224 94 228 106" stroke="#e8a84c" stroke-width="2" stroke-linecap="round" />
+              <path d="M150 184C148 148 148 118 156 102C168 80 198 76 226 92" stroke="#98c4b0" stroke-opacity="0.7" stroke-width="1.3" stroke-dasharray="4 4" />
+              <ellipse cx="186" cy="126" rx="28" ry="18" stroke="#e8a84c" stroke-opacity="0.55" stroke-width="1.4" />
+              <path d="M242 98C258 92 272 98 282 108M242 112C262 112 278 118 292 126M242 124C256 130 268 138 276 146" stroke="#dce8bc" stroke-opacity="0.5" stroke-width="1.3" stroke-linecap="round" />
+              <circle cx="152" cy="170" r="3.5" fill="#e8a84c" />
+              <circle cx="194" cy="96" r="3" fill="#dce8bc" />
+              <circle cx="222" cy="108" r="2.8" fill="#43b88c" />
+            </svg>
+          </div>
+          <div class="voxtract-visual-foot">
+            <span>Real-time Vocal Tract &amp; Singing Studio</span>
+            <span>✳</span>
+          </div>
+        </div>
+
+        <div class="project-copy">
+          <h3>VoxTract — Vocal Tract Visualizer &amp; Ear Coach</h3>
+          <p>
+            Combines a live <strong>2D MRI cutaway + 3D X-Ray wireframe head</strong>, YIN pitch tracking, LPC formant estimation,
+            and camera-based oral posture tracking for <strong>interactive ear-training challenges</strong>,
+            <strong>phrase-by-phrase recording diagnostics</strong>, and multimodal AI coaching.
+          </p>
+          <p class="muted" style="font-size:13.5px;">
+            Runs directly in desktop and mobile browsers via HTTPS (microphone &amp; camera permissions supported), or use the built-in physical synth demo without any hardware.
+          </p>
+          <div class="tags">
+            <span>2D MRI / 3D X-Ray</span>
+            <span>Ear Training Games</span>
+            <span>LPC Formant Analysis</span>
+            <span>Oral Posture Vision</span>
+            <span>Mobile PWA Ready</span>
+          </div>
+
+          <div class="game-actions-row">
+            <a class="button" href="../../games/voxtract/?lang=en">Launch Fullscreen App</a>
+            <a class="quiet-link" href="#preview-stage">Play inline</a>
+            <button
+              id="btn-copy-voxtract-url"
+              type="button"
+              class="copy-share-btn"
+              data-share-url="https://lumierewuchu.github.io/games/voxtract/?lang=en"
+            >
+              Copy Shareable Link
+            </button>
+          </div>
+          <div id="copy-feedback" class="copy-feedback" aria-live="polite"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="collection-section" id="preview-stage">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">EMBEDDED WORKSPACE</span>
+          <h2>Inline Sandbox</h2>
+        </div>
+        <a class="text-link" href="../../games/voxtract/?lang=en" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
+      </div>
+
+      <div class="game-stage-card">
+        <div class="game-stage-bar">
+          <span class="game-stage-meta">Tip: On mobile phones, launch fullscreen and choose "Add to Home Screen" for an app-like experience.</span>
+          <button id="btn-toggle-stage" type="button" class="copy-share-btn" style="display:none;">Collapse inline player</button>
+        </div>
+
+        <div id="game-invite-panel" class="game-invite-panel">
+          <div>
+            <h3>Interactive Vocal Studio Preview</h3>
+            <p>Load the full instrument right inside this page, or open it fullscreen to sing with real-time formant and pitch telemetry.</p>
+          </div>
+          <div class="game-invite-actions">
+            <button id="btn-mount-preview" type="button" class="game-launch-light">Launch Inline Here</button>
+            <a class="button button-light" href="../../games/voxtract/?lang=en">Open Fullscreen</a>
+          </div>
+        </div>
+
+        <div id="game-iframe-shell" class="game-iframe-shell" style="display:none;">
+          <iframe
+            id="voxtract-iframe"
+            class="game-iframe"
+            title="VoxTract — Vocal Tract &amp; Ear Studio"
+            allow="microphone; camera; autoplay; fullscreen"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection-section" id="more-games">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FUTURE EXPERIMENTS</span>
+          <h2>More Experiments</h2>
+        </div>
+      </div>
+      <!-- Future interactive projects can be placed under games/<name>/ and linked here as .creative-card items -->
+      <div class="collection-empty">
+        <div class="art-symbol">✳</div>
+        <h3>The next playable piece is taking its time.</h3>
+        <p>Acoustic toys, optical simulations, and browser experiments will gather here as they take shape.</p>
+        <small>Add static builds under <code>games/&lt;name&gt;/</code> and list them on this page.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand" href="../index.html">Lumière<span class="brand-star">✳</span></a>
+      <p>Photonic computing · Field notes · Creative work</p>
+    </div>
+    <div class="footer-links">
+      <a href="../cv/index.html">CV</a>
+      <a href="https://github.com/LumiereWuChu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:wuc23@mails.tsinghua.edu.cn">Send an email</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Chu Wu · Words and creative work belong to their authors.</span>
+      <span>Made for a life of curiosity.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById('btn-copy-voxtract-url');
+      var feedback = document.getElementById('copy-feedback');
+      var mountBtn = document.getElementById('btn-mount-preview');
+      var toggleBtn = document.getElementById('btn-toggle-stage');
+      var invitePanel = document.getElementById('game-invite-panel');
+      var iframeShell = document.getElementById('game-iframe-shell');
+      var iframeEl = document.getElementById('voxtract-iframe');
+
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener('click', function () {
+          var url = copyBtn.getAttribute('data-share-url') || 'https://lumierewuchu.github.io/games/voxtract/?lang=en';
+          var showSuccess = function () {
+            feedback.textContent = 'Copied shareable link: ' + url;
+            copyBtn.textContent = 'Copied ✓';
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy Shareable Link';
+            }, 2400);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(showSuccess).catch(function () {
+              fallbackCopy(url, showSuccess);
+            });
+          } else {
+            fallbackCopy(url, showSuccess);
+          }
+        });
+      }
+
+      function fallbackCopy(text, onDone) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          onDone();
+        } catch (err) {
+          if (feedback) {
+            feedback.textContent = 'Please copy manually: ' + text;
+          }
+        }
+        document.body.removeChild(area);
+      }
+
+      if (mountBtn && invitePanel && iframeShell && iframeEl) {
+        mountBtn.addEventListener('click', function () {
+          if (!iframeEl.getAttribute('src')) {
+            iframeEl.setAttribute('src', '../../games/voxtract/?lang=en');
+          }
+          invitePanel.style.display = 'none';
+          iframeShell.style.display = 'block';
+          if (toggleBtn) toggleBtn.style.display = 'inline-block';
+        });
+      }
+
+      if (toggleBtn && invitePanel && iframeShell) {
+        toggleBtn.addEventListener('click', function () {
+          iframeEl.removeAttribute('src'); iframeShell.style.display = 'none';
+          invitePanel.style.display = 'flex';
+          toggleBtn.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

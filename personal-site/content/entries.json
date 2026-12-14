@@ -1,5 +1,27 @@
 [
   {
+    "id": "voxtract",
+    "type": "note",
+    "date": "2026-12-14",
+    "title": {
+      "zh": "VoxTract 声道私教",
+      "en": "VoxTract · A personal vocal coach"
+    },
+    "excerpt": {
+      "zh": "我给自己做了一位声乐私教。唱长音时能实时看到音高变化，我觉得很实用。",
+      "en": "I built a vocal coach for my own practice. When I hold a note, I find it useful to see how my pitch changes in real time."
+    },
+    "body": {
+      "zh": "戴上耳机，打开麦克风，选一个舒服的音，用「啊」唱几秒。再换成「呜」，试着保持音高不变，看看共振峰怎么移动。\n\n摄像头可选，用来观察口型。声道剖面是模拟示意。使用在线 AI 指导时，请求可能包含练习数据或画面，并发送给你配置的服务商。",
+      "en": "Put on headphones, enable the microphone and sustain a comfortable note on “ah.” Switch to “oo” without changing pitch and watch how the formants move.\n\nThe camera is optional for tracking mouth shape. The vocal tract view is a simulation. Online AI coaching may send practice data or images to the provider you configure. The practice interface is in Chinese."
+    },
+    "tags": [
+      "VoxTract",
+      "Music",
+      "Voice"
+    ]
+  },
+  {
     "id": "huai-xia-you",
     "type": "film",
     "date": "2026-12-14",
