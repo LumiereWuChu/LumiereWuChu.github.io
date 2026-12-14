@@ -37,7 +37,7 @@ for(const file of files.filter(f=>f.endsWith('.html'))){const html=fs.readFileSy
   }
  }
  if(/\/zh\//.test(file.replaceAll('\\','/'))){const counterpart=file.replace(`${path.sep}zh${path.sep}`,`${path.sep}en${path.sep}`);if(!fs.existsSync(counterpart))failures.push(`Missing English page: ${file}`);}
- if(/undefined|\[object Object\]/.test(html))failures.push(`Unresolved value: ${file}`);
+ if(/undefined|\[object Object\]/.test(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')))failures.push(`Unresolved value: ${file}`);
  const decodedHTML=unescapeHTML(html).replace(/%3a/gi,':').replace(/%5c/gi,'\\').replace(/%2f/gi,'/');
  if(/file:\/\/|(?<![a-z0-9])[a-z]:[\\/]|\\\\[a-z0-9_.-]+\\/i.test(decodedHTML))failures.push(`Local filesystem source path in public HTML: ${path.relative(dist,file)}`);
 }

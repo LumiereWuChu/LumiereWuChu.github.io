@@ -1,5 +1,27 @@
 [
   {
+    "id": "phantom-blade-zero",
+    "date": "2026-12-14",
+    "type": "note",
+    "title": {
+      "zh": "影刃·零斩｜一款致敬《影之刃零》的小游戏",
+      "en": "Shadow Blade: Zero Slash · A tribute to Phantom Blade Zero"
+    },
+    "excerpt": {
+      "zh": "恭喜《影之刃零》拿下 2026 年 TGA 最佳动作游戏！我很喜欢这部作品，做了个 Q 版小游戏向它致敬。",
+      "en": "Congratulations to Phantom Blade Zero on winning Best Action Game at The Game Awards 2026! I loved it so much that I made this little chibi tribute."
+    },
+    "body": {
+      "zh": "从第一幕开始闯关，或在选关界面挑一幕直接玩。电脑上用键盘，手机上用虚拟手柄。\\n\\n这是我的非官方同人作品。",
+      "en": "Start from Act I or pick any of the three acts. Use a keyboard on desktop or the touch controls on your phone. The game interface is in Chinese.\\n\\nThis is an unofficial fan game."
+    },
+    "tags": [
+      "Game",
+      "TGA 2026",
+      "Phantom Blade Zero"
+    ]
+  },
+  {
     "id": "wavefunction-lab",
     "type": "note",
     "date": "2026-12-01",
