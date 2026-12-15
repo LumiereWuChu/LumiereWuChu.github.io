@@ -2,18 +2,18 @@
   {
     "id": "voxtract",
     "type": "note",
-    "date": "2026-12-14",
+    "date": "2026-12-15",
     "title": {
-      "zh": "VoxTract 声道私教",
-      "en": "VoxTract · A personal vocal coach"
+      "zh": "VoxTract 2.0 · 声乐练习室",
+      "en": "VoxTract 2.0 · Vocal Practice Studio"
     },
     "excerpt": {
-      "zh": "我给自己做了一位声乐私教。唱长音时能实时看到音高变化，我觉得很实用。",
-      "en": "I built a vocal coach for my own practice. When I hold a note, I find it useful to see how my pitch changes in real time."
+      "zh": "从今天的十分钟开嗓开始，跟着伴奏练气息、换声和音准，唱完留下一张黑胶战报。",
+      "en": "Start with a ten-minute warm-up, practise breath control, register changes and pitch, then save a vinyl-style progress poster."
     },
     "body": {
-      "zh": "戴上耳机，打开麦克风，选一个舒服的音，用「啊」唱几秒。再换成「呜」，试着保持音高不变，看看共振峰怎么移动。\n\n摄像头可选，用来观察口型。声道剖面是模拟示意。使用在线 AI 指导时，请求可能包含练习数据或画面，并发送给你配置的服务商。",
-      "en": "Put on headphones, enable the microphone and sustain a comfortable note on “ah.” Switch to “oo” without changing pitch and watch how the formants move.\n\nThe camera is optional for tracking mouth shape. The vocal tract view is a simulation. Online AI coaching may send practice data or images to the provider you configure. The practice interface is in Chinese."
+      "zh": "## 2.0 更新说明 · 2026.12.15\n- 新首页分为「今日、明星、工坊、我的」。底部控制台随时可用，展开后能跟着同步歌词练唱。\n- 每日打卡加入自动移调钢琴伴奏、气息曲线、打嘟节拍评分和换声平滑度反馈，也可以自定义课表。\n- 明星唱法收录八位歌手的技巧解析，提供分级荐歌，支持导入本地原曲练唱。\n- 在「我的战报」里，可以把练习结果导出为黑胶风格 PNG 海报。\n\n## 免费与 PRO\n声道实验室、视唱练耳、录音诊断和 AI 私教入口继续免费开放。可以试练第一关「腰腹嘶音控气」，试听周杰伦和李健的示例。完整打卡与明星练唱需要作者发放的 PRO 口令。\n\n## 练习提示\n戴上耳机，打开麦克风，选一个舒服的音，用「啊」唱几秒。再换成「呜」，试着保持音高不变，看看共振峰怎么移动。\n\n摄像头可选，用来观察口型。声道剖面是模拟示意。使用在线 AI 指导时，请求可能包含练习数据或画面，并发送给你配置的服务商。",
+      "en": "## What’s new in 2.0 · 15 December 2026\n- Switch between Today, Artists, Workshop and Profile. Expand the mini player for full-screen practice with synchronized lyrics.\n- Daily practice adds transposing piano accompaniment, breath curves, lip-trill rhythm scoring, register transition feedback and custom routines.\n- Explore eight singers’ techniques, get song suggestions by level and practise with a track from your device.\n- Export your progress as a vinyl-style PNG poster.\n\n## Free and PRO access\nThe vocal lab, ear training, recording analysis and AI coaching interface remain free. Try the first breath-control exercise and preview the Jay Chou and Li Jian examples. The full daily course and artist practice require a PRO code from the creator.\n\n## Practice tips\nPut on headphones, enable the microphone and sustain a comfortable note on “ah.” Switch to “oo” without changing pitch and watch how the formants move.\n\nThe camera is optional for tracking mouth shape. The vocal tract view is a simulation. Online AI coaching may send practice data or images to the provider you configure. The practice interface is in Chinese."
     },
     "tags": [
       "VoxTract",

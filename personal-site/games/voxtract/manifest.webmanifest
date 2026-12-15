@@ -1,12 +1,12 @@
 {
-  "name": "VoxTract 声道私教",
+  "name": "VoxTract 声乐练习室",
   "short_name": "VoxTract",
-  "description": "视唱练耳、声道切面可视化、口腔姿态监测与多模态 AI 声乐私教",
+  "description": "每日声乐开嗓打卡、实时声道可视化、口腔姿态监测与 AI 声乐私教",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#111315",
-  "theme_color": "#111315",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "orientation": "portrait-primary",
   "icons": [
     {
