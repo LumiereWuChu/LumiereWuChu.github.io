@@ -3,7 +3,8 @@
   if (!root) return;
 
   const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
-  const vaultBase = root.dataset.vaultBase || '../../vault/';
+  const rawVaultBase = root.dataset.vaultBase || '../../vault/';
+  const vaultBase = rawVaultBase.endsWith('/') ? rawVaultBase : rawVaultBase + '/';
   const STORAGE_KEY = 'lumiere-vault-session-pass';
 
   const copy = lang === 'zh' ? {

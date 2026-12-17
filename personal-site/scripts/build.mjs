@@ -142,7 +142,7 @@ function vaultPage(l,file){
  const zh=l==='zh';
  const title=zh?'私密研究归档':'Private Research Archive';
  const intro=zh?'未发表项目、实验原始图表与论文草稿仅以本地 AES-256-GCM 密文存储，输入密钥后在浏览器内存中即时解密。':'Unpublished manuscripts, measured figures, and project notes are stored strictly as AES-256-GCM ciphertext and decrypted locally in your browser.';
- return heading('PRIVATE ARCHIVE · AES-256-GCM',title,intro)+`<div id="vault-app" class="vault-shell" data-vault-base="${relative(file,'vault/')}">
+ return heading('PRIVATE ARCHIVE · AES-256-GCM',title,intro)+`<div id="vault-app" class="vault-shell" data-vault-base="${relative(file,'vault')}/">
   <section id="vault-gate" class="vault-gate">
    <h2>${zh?'输入访问密钥':'Enter passphrase'}</h2>
    <p>${zh?'本页不会被搜索引擎索引。密钥仅用于浏览器本地 PBKDF2-SHA256 派生与解密，绝不上传至任何服务器。':'This page is excluded from search indexing. Your passphrase is used solely for local PBKDF2-SHA256 key derivation and never leaves your browser.'}</p>
