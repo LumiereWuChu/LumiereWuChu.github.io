@@ -123,8 +123,12 @@ function interactiveLinks(e,l,file){
  if(!e.interactive)return '';
 
  const target=e.interactive.path,download=e.interactive.download;
- if(!/^experiments\/[a-z0-9-]+\/index\.html$/.test(target||'') || !/^experiments\/[a-z0-9-]+\/assets\/[a-z0-9-]+\.pdf$/.test(download||''))throw new Error(`Invalid interactive resource path: ${e.id}`);
- return `<nav class="hero-actions interactive-entry-actions" aria-label="${l==='zh'?'学习资源':'Learning resources'}"><a class="button" href="${E(relative(file,target))}">${l==='zh'?'开始互动实验':'Open the lab (Chinese)'}</a><a class="button secondary" href="${E(relative(file,download))}" download>${l==='zh'?'下载图解手册 PDF':'Download PDF (Chinese)'}</a></nav>`;
+ if(!/^experiments\/[a-z0-9-]+\/index\.html$/.test(target||'') || (download!==undefined && !/^experiments\/[a-z0-9-]+\/assets\/[a-z0-9-]+\.pdf$/.test(download)))throw new Error(`Invalid interactive resource path: ${e.id}`);
+ const launchLabel=e.id==='ai4s-photonics-guide'
+  ? (l==='zh'?'打开互动指南':'Open the interactive guide (Chinese)')
+  : (l==='zh'?'开始互动实验':'Open the lab (Chinese)');
+ const downloadLink=download?`<a class="button secondary" href="${E(relative(file,download))}" download>${l==='zh'?'下载图解手册 PDF':'Download PDF (Chinese)'}</a>`:'';
+ return `<nav class="hero-actions interactive-entry-actions" aria-label="${l==='zh'?'学习资源':'Learning resources'}"><a class="button" href="${E(relative(file,target))}">${launchLabel}</a>${downloadLink}</nav>`;
 }
 function article(e,l,file){const t=T[l],media=e.media?.path?asset(file,e.media.path):null;return `<article class="reading-page"><a class="text-link" href="${href(file,l,'journal/')}">${t.back}</a><header><div class="meta"><span>${t[e.type]}</span><time datetime="${e.date}">${e.date}</time><span>${Math.max(1,Math.ceil(text(e.body,l).length/(l==='zh'?550:1300)))} ${t.readTime}</span></div><h1>${E(text(e.title,l))}</h1><p class="standfirst">${E(text(e.excerpt,l))}</p></header>${e.type!=='music'&&media?`<img class="article-photo" src="${media}" alt="${E(text(e.media.alt,l)||text(e.title,l))}">`:''}${e.type==='music'&&media?`<audio controls preload="metadata" src="${media}" aria-label="${E(text(e.title,l))}"></audio>`:''}${e.type==='film'?`<video controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#090909" poster="${asset(file,'uploads/huai-poster.jpg')}" src="${asset(file,'uploads/'+E(e.film))}"></video><p><a class="text-link" href="${asset(file,'uploads/'+E(e.film))}">${l==='zh'?'打开原片 · 720p · 中文原声':'Open film · 720p · Chinese audio'}</a></p>`:''}${interactiveLinks(e,l,file)}<div class="prose ${e.type==='poetry'?'poem':''}">${md(text(e.body,l),file)}</div>${e.source?`<div class="source-line"><a href="${safe(e.source)}" target="_blank" rel="noopener noreferrer">${t.source}</a></div>`:''}<div class="tags">${(e.tags||[]).map(a=>`<span>${E(a)}</span>`).join('')}</div></article>`;}
 function project(p,l,file){const t=T[l];return `<article class="reading-page project-detail"><a class="text-link" href="${href(file,l,'research/')}">${t.allResearch}</a><header><div class="meta"><span>${E(p.tag)}</span><span>${text(p.status,l)}</span></div><h1>${text(p.title,l)}</h1><p class="standfirst">${text(p.subtitle,l)}</p></header><div class="detail-visual ${p.icon}">${pictogram(p.icon)}</div><div class="prose">${md(text(p.body,l))}</div>${p.link?`<a class="button" href="${safe(p.link)}" target="_blank" rel="noopener noreferrer">${t.readPaper}</a>`:''}</article>`;}
@@ -150,8 +154,11 @@ fs.mkdirSync(path.join(out,'assets'),{recursive:true});
 for(const f of ['style.css','site.js','favicon.svg'])fs.copyFileSync(path.join(root,'src',f),path.join(out,'assets',f));
 fs.writeFileSync(path.join(out,'assets','light-study.svg'),artwork());
 const uploads=path.join(root,'content','uploads');if(fs.existsSync(uploads))fs.cpSync(uploads,path.join(out,'assets','uploads'),{recursive:true});
-fs.cpSync(path.join(root,'experiments','wavefunction'),path.join(out,'experiments','wavefunction'),{recursive:true});
-generated.push('experiments/wavefunction/index.html');
+for(const experiment of ['wavefunction','ai4s-photonics-guide']){
+ const folder=path.join('experiments',experiment);
+ fs.cpSync(path.join(root,folder),path.join(out,folder),{recursive:true});
+ generated.push(`experiments/${experiment}/index.html`);
+}
 fs.writeFileSync(path.join(out,'index.html'),`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>吴楚 Chu Wu · Lumière</title><meta http-equiv="refresh" content="0;url=zh/index.html"><link rel="canonical" href="${origin}/zh/"><script>try{if(localStorage.getItem('lumiere-language')==='en')location.replace('en/index.html');else location.replace('zh/index.html')}catch(e){location.replace('zh/index.html')}</script></head><body><p><a href="zh/index.html">中文</a> · <a href="en/index.html">English</a></p></body></html>`);
 fs.writeFileSync(path.join(out,'404.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Lumière</title><body style="font:18px system-ui;max-width:640px;margin:15vh auto;padding:24px;color:#1e302d"><p>Lumière</p><h1>这一页，还未写下。<br>This page is unwritten.</h1><p>404 · 页面不存在 / Page not found.</p><a href="${origin}/zh/">中文首页</a> · <a href="${origin}/en/">English home</a></body></html>`);
 fs.writeFileSync(path.join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${generated.map(f=>`<url><loc>${origin}/${f.replace('index.html','')}</loc></url>`).join('')}</urlset>`);

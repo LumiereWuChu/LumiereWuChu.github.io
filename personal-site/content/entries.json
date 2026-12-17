@@ -1,5 +1,26 @@
 [
   {
+    "id": "ai4s-photonics-guide",
+    "date": "2026-12-17",
+    "type": "note",
+    "tags": ["AI for Science", "Photonics", "Scientific agents"],
+    "title": {
+      "zh": "AI4S 研究者指南：从光计算到科学智能体",
+      "en": "AI4S Field Guide: From Photonic Computing to Scientific Agents"
+    },
+    "excerpt": {
+      "zh": "面向光子学与光计算研究者的互动指南。了解专家经验如何转化为模型反馈，并通过三个光子学案例练习科研决策。",
+      "en": "An interactive guide for photonics researchers, with three cases on turning scientific judgment into feedback for AI systems."
+    },
+    "body": {
+      "zh": "AI for Science 涵盖科学机器学习、科研工具与智能体等方向。这份指南以光计算研究者的视角展开，结合 UniPat Fellows、UniScientist 与 PaperBenchX 等公开项目，解释领域专家如何参与任务设计、科学验证和模型改进。\n\n## 从仿真结果判断下一步\n\n七个章节覆盖行业分工、专家知识转化、科研智能体技术栈、岗位选择与八周研究路线。三个互动案例分别讨论透射谱的归一化、何时值得做 3D 仿真，以及如何用物理求解验证代理模型的设计候选。\n\n案例为教学示意。阅读进度与学习清单保存在当前浏览器，可导出备份。",
+      "en": "This guide introduces AI for Science from the perspective of a photonics researcher. It draws on public descriptions of UniPat Fellows, UniScientist and PaperBenchX to explain how domain experts design tasks, verify scientific outputs and help improve models.\n\n## Practice scientific decisions\n\nSeven chapters cover the research landscape, expert feedback, agent tools and post-training, career paths and an eight-week research plan. Three exercises cover transmission-spectrum normalization, when to spend the budget on 3D simulation, and how to check a surrogate model's design with a physics solver.\n\nThe interactive guide is in Chinese. The cases are illustrative, and reading progress stays in the current browser with an option to export it."
+    },
+    "interactive": {
+      "path": "experiments/ai4s-photonics-guide/index.html"
+    }
+  },
+  {
     "id": "voxtract",
     "type": "note",
     "date": "2026-12-15",
