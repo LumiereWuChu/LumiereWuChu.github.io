@@ -72,3 +72,52 @@
 
 /* Resource links for interactive research notes. */
 .interactive-entry-actions{flex-wrap:wrap;margin:28px 0 38px;gap:14px}
+
+/* Private encrypted research vault (client-side AES-256-GCM). */
+.vault-shell{max-width:1020px;margin:0 auto 90px}
+.vault-gate{max-width:560px;margin:20px 0 60px;padding:34px 36px;background:#fff;border:1px solid var(--line)}
+.vault-gate h2{font-size:24px;margin-bottom:10px}
+.vault-gate>p{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:22px}
+.vault-input-row{display:flex;gap:10px;align-items:stretch;margin-bottom:14px}
+.vault-input-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:2px;background:var(--paper);padding:12px 14px;color:var(--ink);font-size:15px}
+.vault-input-row button{padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:2px;font-size:13px;color:var(--muted)}
+.vault-status{min-height:22px;margin-top:12px;font-size:13px;color:#8f3232}
+.vault-topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0 22px;border-bottom:1px solid var(--line)}
+.vault-badge-ok{font-size:12px;letter-spacing:.8px;color:var(--green);background:#ebf1e6;border:1px solid #cedac4;padding:4px 12px;border-radius:20px}
+.vault-switcher{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.vault-pill{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:20px;font-size:13px;color:var(--muted)}
+.vault-pill.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.vault-proj-head{padding:26px 0 22px}
+.vault-proj-head h2{font-size:32px;line-height:1.4;margin:12px 0 10px}
+.vault-subtitle{font-size:15px;color:var(--muted);line-height:1.8}
+.vault-venue{margin-top:10px;font-size:13px;color:var(--green)}
+.vault-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 28px}
+.vault-kpi{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.vault-kpi-val{font:28px/1.2 var(--serif);color:var(--ink)}
+.vault-kpi-label{font-size:13px;color:var(--ink);margin-top:6px;line-height:1.5}
+.vault-kpi-detail{font-size:12px;color:var(--muted);margin-top:4px}
+.vault-tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+.vault-tabs button{border:1px solid var(--line);background:transparent;padding:8px 18px;border-radius:24px;font-size:14px;color:var(--muted)}
+.vault-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.vault-summary-box{background:#fff;border:1px solid var(--line);padding:22px 26px;font-size:15px;line-height:1.95;color:#38463e;margin-bottom:28px}
+.vault-section-title{font:22px/1.4 var(--serif);margin:0 0 18px}
+.vault-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.vault-fig{background:#fff;border:1px solid var(--line);padding:14px;margin:0}
+.vault-fig-btn{border:0;background:none;padding:0;width:100%;cursor:zoom-in}
+.vault-fig-btn img{width:100%;height:auto;border:1px solid #eef1eb}
+.vault-fig figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:var(--muted)}
+.vault-fig figcaption strong{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+.vault-paper{background:#fff;border:1px solid var(--line);padding:36px 44px;max-width:none}
+.vault-paper table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px;display:block;overflow-x:auto}
+.vault-paper th,.vault-paper td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+.vault-paper th{background:#f2f5ef;color:var(--ink)}
+.vault-paper img{margin:18px auto;border:1px solid var(--line)}
+.vault-poster-bar{margin-bottom:16px;display:flex;justify-content:flex-end}
+.vault-poster-frame{width:100%;height:1120px;border:1px solid var(--line);background:#fff}
+.vault-sec-note{margin-top:28px;font-size:12px;color:var(--muted);text-align:right}
+.vault-lightbox{max-width:94vw;max-height:92vh;padding:20px 24px;background:#12221f;color:#f7f8f1}
+.vault-lightbox img{max-height:76vh;width:auto;max-width:100%;margin:12px auto 0}
+.vault-lightbox figcaption{margin-top:12px;text-align:center;font-size:13px;color:#cdd6c9}
+.vault-lightbox .dialog-close{color:#f7f8f1;border:1px solid #8293867a;padding:5px 12px}
+@media(max-width:800px){.vault-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vault-figures{grid-template-columns:1fr}.vault-paper{padding:24px 20px}}
+@media(max-width:640px){.vault-kpis{grid-template-columns:1fr}.vault-gate{padding:24px 20px}.vault-proj-head h2{font-size:25px}}
