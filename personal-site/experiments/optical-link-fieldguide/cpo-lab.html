@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用位移扫描验证耦合容差 · 光互连工程手册</title><link rel="stylesheet" href="atlas-nav.css"><style>
+*{box-sizing:border-box}body{margin:0;color:#123a39;background:#f5f7f3;font:17px/1.75 "Microsoft YaHei",system-ui,sans-serif}header,main,footer{width:min(1120px,92%);margin:auto}header{justify-content:space-between;padding:16px 0}a{color:#006852;text-underline-offset:4px}.hero{background:#103e40;color:white;border-radius:15px;padding:clamp(22px,4vw,45px)}h1,h2,h3{line-height:1.35;margin:0 0 .55em}h1{font-size:clamp(32px,5vw,55px)}h2{font-size:clamp(23px,3vw,34px)}p{margin:.55em 0}section{margin:32px 0}.deck{max-width:850px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.box,details{border-radius:10px;border:1px solid #c2d5c9;background:white;padding:19px}details{margin:12px 0}summary{cursor:pointer;font-weight:700}button{background:#075e50;color:white;border:0;font:inherit;padding:5px 12px;border-radius:5px;cursor:pointer}input{font:inherit;max-width:100%}input[type=range]{width:100%;accent-color:#096c58}label{display:block;font-weight:650}output{float:right}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e5efea;padding:12px;border-radius:6px}figure{margin:14px 0}svg{width:100%;height:auto;display:block}svg text{font-family:"Microsoft YaHei",Arial,sans-serif}#bench{min-width:730px}.diagram{overflow:auto;background:#103e40;border-radius:10px}figcaption,.note{font-size:15px;color:#425e59}.lab{background:#e6efea;padding:clamp(16px,2.5vw,30px);border-radius:12px}.lab .plot{background:white;border-radius:10px;padding:8px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.read{font-weight:650;color:#174e47}.mono{font-family:Consolas,monospace}.status{min-height:26px}.status[role=alert]{color:#853819}footer{margin-bottom:38px}.chip{color:#c9f575;font-size:15px;letter-spacing:.05em}.scroll{overflow:auto}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b66d19;outline-offset:3px}@media(max-width:700px){.cols{grid-template-columns:1fr}.lab{padding:14px}#plot{min-width:450px}}.cols>*{min-width:0}main{overflow-wrap:anywhere}pre{max-width:100%}.lab .row>input{min-width:0;width:min(100%,270px)}.lab svg#plot{max-width:none}@media(max-width:700px){.lab .box{padding:14px}.row>a{max-width:100%}.hero h1{overflow-wrap:break-word}} </style></head><body>
+<header class="atlas-nav"><a href="index.html">光互连工程手册</a><nav aria-label="手册导航"><a href="bailly.html">Bailly 实物拆解</a><a href="packaging.html">封装剖面</a><a href="#bench-protocol">实验方法</a><a href="#compare">数据对照</a></nav></header>
+<main><div class="hero"><div class="chip">CPO 光纤接口实验</div><h1>光纤横移多少，会多损失 1 dB？</h1><p class="deck">你熟悉用复场重叠评价光计算器件。这里把同一种数学工具变成封装工艺指标：相对于最佳对准位置，沿横向两侧各允许偏移多少微米？</p></div>
+<section><h2>先选能摸到的那一个接口</h2><div class="cols"><article class="box"><h3>可直接开工的替代实验</h3><p>两根有独立夹具的同型单模光纤，一端固定，另一端装在带位移读数的三轴精调台上。设置小而固定的端面间隙，测一个横向轴。这个实验能够验证模场重叠、漂移校正和容差提取方法。</p></article><article class="box"><h3>有芯片样片时的升级</h3><p>使用可接触的边缘耦合器、直波导和固定输出光纤，把扫描面移到输入光纤与 PIC 端面。记录样片、通道号、端面角度与模场方向。若只有光栅耦合器，入射角和光谱响应需另建模型。</p></article></div><p>厂家封装内部的耦合结构、固定工艺和真实容差需要样品与专用参考结构才能确定。本课输出归属于你实际测量的接口。</p></section>
+<section><h2>从高斯基线到全矢量预测</h2><p>取传输方向为 z、芯片面内横向为 x。若两个同偏振的圆高斯模共腰，场幅为 exp(−r²/w²)，强度在半径 w 处降至 1/e²。由场重叠可得相对对准损耗及单侧 1 dB 容差：</p>
+<pre>ΔL(x) = (20 / ln 10) · x² / (w₁² + w₂²)    [dB]
+x₁dB = √[(w₁² + w₂²) · ln 10 / 20]        [µm]</pre><p>这里扣除了零偏移处的模场失配损耗。若 w₁ = w₂ = 5 µm，在 x = 3 µm 时预测额外损耗约 1.56 dB，1 dB 容差约为 ±2.40 µm。这是一组教学参数。</p>
+<details open><summary>用自己的 MODE / FDTD 模型替换高斯预测</summary><ol><li>把器件工作波长、源偏振、纤芯与包层、锥形过渡和包层材料登记在输入表。无工艺数据时可用已知光纤先验证扫描流程。</li><li>用 MODE/FDE 分别求光纤与耦合面目标模式，保存同一坐标系、传播方向和参考面的 E、H。通过 Ansys 的 <code>overlap</code> 命令逐点平移一个模场，提取功率耦合。遇到明显间隙、角度、反射或非绝热过渡，再用三维 FDTD 和输出模态端口求 T(x)。</li><li>固定同一输入模功率、接收端口和波长。加密网格、扩展边界并复算，记录 1 dB 交点的变化；将 ΔL(x) = −10 log₁₀[T(x)/T(0)] 导出为下方预测 CSV。实验前锁定模型版本与零点定义。</li></ol><p><a href="https://optics.ansys.com/hc/en-us/articles/360034405254-overlap-Script-command">Ansys · 模态重叠命令与位移参数</a> · <a href="https://www.nokia.com/bell-labs/publications-and-media/publications/loss-analysis-of-single-mode-fiber-splices/">Bell Labs · Marcuse 单模光纤错位损耗分析</a></p></details></section>
+<section><h2>先运行一个真实的数值模型</h2><p>从两根相同弱导阶跃型光纤开始。下载下面的 Python 模型，在 1310 nm 求离散基模，再将一个模场横移并积分求耦合。将附带的预测 CSV 保存后，在“模型输入”中导入即可与自己的扫描比较。该曲线描述两根理想光纤；芯片端面与光纤阵列的实际场分布需要用对应几何和材料重新求解。</p><p><b>本次实际运行的结果。</b>芯半径 4.1 µm，n芯 = 1.4485、n包层 = 1.444，波长 1310 nm。三次运行的网格步长 / 计算窗半宽分别为 0.25 / 16、0.20 / 16、0.16 / 20 µm，得到单侧 1 dB 半径 2.2438、2.2427、2.2444 µm。默认 CSV 对应第二次计算，基模有效折射率为 1.4462031。三组数值的一致性给出了此理想模型的离散化检查；测量曲线请在下方单独导入。</p><div class="row"><a href="cpo-mode-study.py" download>下载光纤模态求解器</a> · <a href="cpo-mode-prediction.csv" download>下载数值预测 CSV</a></div></section>
+<details><summary>在自己的电脑重新计算</summary><p>将脚本保存到工作目录，使用装有 NumPy、SciPy 的 Python 运行以下命令。位移范围为 −6 至 +6 µm，输出 121 行预测数据。若你要测的两根光纤参数不同，请先替换为各自的模场，不能直接套用同一模场的自相关。</p><pre>python cpo-mode-study.py --step 0.20 --half-width 16 --output cpo-mode-prediction.csv</pre></details>
+<section id="bench-protocol"><h2>测量的关键是同时留一路参考光</h2><figure><div class="diagram" tabindex="0"><svg id="bench" viewBox="0 0 920 205" role="img" aria-labelledby="bt"><title id="bt">连续激光经偏振控制和分光器，一臂去参考功率计，另一臂经扫描输入接口、固定输出到信号功率计。</title><g stroke="#9bd9bf" fill="none" stroke-width="3"><path d="M110 103H150m96 0h39m90 0h40m145 0h50m129 0h48"/><path d="M330 81V42H431" stroke-dasharray="6 4"/></g><g fill="#265957" stroke="#88ac9e"><rect x="14" y="81" width="96" height="44" rx="5"/><rect x="150" y="81" width="96" height="44" rx="5"/><rect x="285" y="81" width="90" height="44" rx="5"/><rect x="415" y="76" width="145" height="54" rx="5"/><rect x="610" y="81" width="129" height="44" rx="5"/><rect x="787" y="81" width="116" height="44" rx="5"/><rect x="431" y="22" width="150" height="40" rx="5"/></g><g fill="white" text-anchor="middle" font-size="17"><text x="62" y="110">CW 激光</text><text x="198" y="110">偏振控制</text><text x="330" y="110">分光器</text><text x="488" y="110">输入耦合接口</text><text x="675" y="110">固定输出光路</text><text x="845" y="110">信号功率计</text><text x="506" y="48">参考功率计</text></g><path d="M487 136v33m-6-25 6-8 6 8m-12 17 6 8 6-8" fill="none" stroke="#d5f389" stroke-width="2"/><text x="487" y="195" fill="#d5f389" text-anchor="middle" font-size="16">位移台沿 x 扫描，保持 y、z 和角度</text></svg></div><figcaption>两路功率逐点同步记录。固定分光比及输出路径在相对损耗中相消；参考臂只能校正分光前的共同功率变化。</figcaption></figure>
+<ol><li><b>定条件。</b>记录波长、功率计量程和校准波长、暗读数、探头线性范围、温度、位移台分辨率及是否闭环。用一个线性工作点检查参考与信号两路；如要扣暗，先在瓦特单位扣除，再转回 dBm。</li><li><b>找中心。</b>固定偏振与间隙，粗扫 x、y 找峰，再细扫锁定 x₀。把它登记为 x = 0。返回中心重复读数检查稳定性。每个扫描文件有自己的中心记录，往返扫描分文件保存。</li><li><b>冻结并扫描。</b>以单模光纤教学基线为例，可先取 −6 至 +6 µm、0.5 µm 步长，在 1 dB 附近加密。每次等待位移与功率稳定后同时记录两路。实际范围按样品和仪表动态范围调整，覆盖两侧的 1 dB 交点。</li><li><b>做独立重复。</b>至少做一次反向扫描检查回差，并在拆装后按相同协议再测。建议起步用 3 次独立重装估计重复性，按每次扫描分别报告，记录无法追踪峰值或未跨阈值的情况。</li></ol></section>
+<section id="compare" class="lab"><h2>将预测与自己的数据叠在一张图上</h2><div class="cols"><article class="box"><h3>模型输入</h3><label for="w1">输入模半径 w₁ <output id="v1"></output></label><input type="range" id="w1" min="1" max="10" step=".1" value="5"><label for="w2">接收模半径 w₂ <output id="v2"></output></label><input type="range" id="w2" min="1" max="10" step=".1" value="5"><label for="model">或导入求解器预测 CSV</label><div class="row"><input id="model" type="file" accept=".csv,text/csv"><button id="builtIn">载入本课数值预测</button><button id="resetModel">恢复高斯模型</button></div><small>表头 <code>x_um,loss_db</code>，可附加其他列，至少含负位移、零点与正位移，零点相对损耗为 0。点间线性插值。</small></article>
+<article class="box"><h3>一条独立实测扫描</h3><label for="measure">导入三列实测 CSV</label><div class="row"><input id="measure" type="file" accept=".csv,text/csv"><button id="clearMeasure">清空测量</button></div><p>表头 <code>x_um,signal_dbm,ref_dbm</code>。x 取相对已登记中心的位移。每个 x 可重复采样，仅导入同一次扫描。</p><button id="template">下载空白测量表</button></article></div>
+<p id="message" class="status" role="alert"></p><figure class="plot"><div class="scroll" tabindex="0"><svg id="plot" viewBox="0 0 700 300" role="img" aria-label="横坐标为位移，纵坐标为相对损耗；蓝绿线为预测，橙色圆点为用户导入的数据"></svg></div><figcaption id="modelInfo"></figcaption></figure><p id="result" class="read" aria-live="polite"></p><details><summary>归一化、容差与误差怎样计算？</summary><p>同一 x 的每个样本先算功率比 r = 10^[(P信号 − P参考)/10]，再在<b>线性域</b>平均，追加损耗为 −10 log₁₀[平均 r(x)/平均 r(0)]。两侧分别从零点向外寻找首次跨越 1 dB 的相邻点，线性插值。没有包围阈值的一侧显示“未覆盖”。负损耗提示零点、噪声或回差值得复查。</p><p>RMSE 只在实测与预测共同覆盖的非零 x 上计算。分别报告左右交点误差和独立重装间范围。把功率重复性折算成位移误差约为 σL/|dL/dx|，并与台体定位误差、扫描步长、温漂一并记录；相关误差需单独处理。</p></details></section>
+<section><h2>怎样判断这次验证得到了什么？</h2><p>实验前按使用目标冻结允许的交点偏差。例如工位需要 ±0.5 µm 的预测精度，就报告两侧各自的偏差与不确定度；未覆盖 1 dB 或仪器误差已超过目标时，先补采更合适的扫描。若往返曲线错开，先量台体回差；若多次重装后都显示不对称，再在模型中加入角度、端面几何和偏振。</p><p>给产品团队的交付物是参考面图、锁定的预测文件、含两路原始读数的 CSV、各次扫描叠图及误差表。由此可以讨论光纤贴装的定位要求；预测整机误码和批量良率还需要接收机裕量、样品批次与生产偏差分布。</p></section></main><footer><a href="index.html">回到光互连手册</a></footer><script type="text/plain" id="solverData">x_um,loss_db
+-6.00,6.761407
+-5.90,6.552585
+-5.80,6.343763
+-5.70,6.140313
+-5.60,5.936863
+-5.50,5.738975
+-5.40,5.541086
+-5.30,5.348940
+-5.20,5.156794
+-5.10,4.970561
+-5.00,4.784328
+-4.90,4.604169
+-4.80,4.424010
+-4.70,4.250077
+-4.60,4.076144
+-4.50,3.908580
+-4.40,3.741016
+-4.30,3.579954
+-4.20,3.418893
+-4.10,3.264460
+-4.00,3.110026
+-3.90,2.962339
+-3.80,2.814652
+-3.70,2.673822
+-3.60,2.532991
+-3.50,2.399122
+-3.40,2.265252
+-3.30,2.138442
+-3.20,2.011632
+-3.10,1.891973
+-3.00,1.772315
+-2.90,1.659896
+-2.80,1.547477
+-2.70,1.442382
+-2.60,1.337286
+-2.50,1.239593
+-2.40,1.141900
+-2.30,1.051685
+-2.20,0.961470
+-2.10,0.878806
+-2.00,0.796141
+-1.90,0.721096
+-1.80,0.646050
+-1.70,0.578690
+-1.60,0.511329
+-1.50,0.451716
+-1.40,0.392103
+-1.30,0.340295
+-1.20,0.288488
+-1.10,0.244541
+-1.00,0.200594
+-0.90,0.164558
+-0.80,0.128522
+-0.70,0.100440
+-0.60,0.072359
+-0.50,0.052270
+-0.40,0.032182
+-0.30,0.020115
+-0.20,0.008049
+-0.10,0.004024
+-0.00,0.000000
+0.10,0.004024
+0.20,0.008049
+0.30,0.020115
+0.40,0.032182
+0.50,0.052270
+0.60,0.072359
+0.70,0.100440
+0.80,0.128522
+0.90,0.164558
+1.00,0.200594
+1.10,0.244541
+1.20,0.288488
+1.30,0.340295
+1.40,0.392103
+1.50,0.451716
+1.60,0.511329
+1.70,0.578690
+1.80,0.646050
+1.90,0.721096
+2.00,0.796141
+2.10,0.878806
+2.20,0.961470
+2.30,1.051685
+2.40,1.141900
+2.50,1.239593
+2.60,1.337286
+2.70,1.442382
+2.80,1.547477
+2.90,1.659896
+3.00,1.772315
+3.10,1.891973
+3.20,2.011632
+3.30,2.138442
+3.40,2.265252
+3.50,2.399122
+3.60,2.532991
+3.70,2.673822
+3.80,2.814652
+3.90,2.962339
+4.00,3.110026
+4.10,3.264460
+4.20,3.418893
+4.30,3.579954
+4.40,3.741016
+4.50,3.908580
+4.60,4.076144
+4.70,4.250077
+4.80,4.424010
+4.90,4.604169
+5.00,4.784328
+5.10,4.970561
+5.20,5.156794
+5.30,5.348940
+5.40,5.541086
+5.50,5.738975
+5.60,5.936863
+5.70,6.140313
+5.80,6.343763
+5.90,6.552585
+6.00,6.761407</script><script src="cpo-lab.js"></script></body></html>

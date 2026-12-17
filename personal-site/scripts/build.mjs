@@ -118,6 +118,10 @@ function about(l,file){
 }
 function cv(l,file){const t=T[l];return `<div class="cv-toolbar"><a class="text-link" href="${href(file,l,'about/')}">${t.about}</a><div><button class="button" id="print-cv">${t.print}</button>${profile.cvFile?`<a class="button secondary" href="${asset(file,profile.cvFile)}" download>${t.download}</a>`:''}</div></div><article class="cv-page"><header><span class="eyebrow">${t.cvTitle}</span><h1>${text(profile.name,l)} <small>${l==='zh'?'Chu Wu':'吴楚'}</small></h1><p>${text(profile.role,l)}</p><a href="mailto:${E(profile.email)}">${E(profile.email)}</a> · <a href="${safe(profile.github)}">GitHub</a></header><section><h2>${t.interests}</h2><p>${text(profile.researchStatement,l)}</p></section><section><h2>${t.current}</h2>${projects.map(p=>`<div class="cv-project"><h3>${E(p.tag)} · ${text(p.subtitle,l)}</h3><p>${text(p.summary,l)}</p><small>${text(p.status,l)}</small></div>`).join('')}</section><section><h2>${t.selectedPapers}</h2>${papers.map(p=>`<div class="cv-publication"><strong>${E(p.title)}</strong><p>${E(p.authors)}. ${E(p.venue)}. <span>${text(p.status,l)}.</span></p><a href="${safe(p.url)}">${E(p.url)}</a></div>`).join('')}</section><footer><p>${t.cvNote}</p><small>${t.updated}</small></footer></article>`;}
 function interactiveLinks(e,l,file){
+ if(e.id==='optical-link-fieldguide'){
+  const guide='experiments/optical-link-fieldguide/';
+  return `<nav class="hero-actions interactive-entry-actions"><a class="button" href="${relative(file,guide+'packaging.html')}">${l==='zh'?'阅读封装章节':'Read packaging chapter (Chinese)'}</a><a class="text-link" href="${relative(file,guide+'index.html')}">${l==='zh'?'打开完整手册':'Open the full guide (Chinese)'}</a></nav>`;
+ }
  if(e.id==='voxtract')return `<nav class="hero-actions"><a class="button" href="${relative(file,'games/voxtract/index.html')}">${l==='zh'?'开始练习':'Start practice (Chinese)'}</a><a class="text-link" href="${href(file,l,'games/')}">${l==='zh'?'功能介绍与页内体验':'Overview and embedded practice'}</a></nav>`;
  if(e.id==='phantom-blade-zero')return `<nav class="hero-actions interactive-entry-actions"><a class="button" href="${relative(file,'games/phantom-blade-zero/index.html')}">${l==='zh'?'开始游戏':'Play in browser (Chinese)'}</a></nav>`;
  if(!e.interactive)return '';
@@ -151,6 +155,9 @@ for(const l of ['zh','en']){
  for(const e of entries)render(l,'journal/'+e.id+'/',text(e.title,l),text(e.excerpt,l),'journal',f=>article(e,l,f));
 }
 fs.mkdirSync(path.join(out,'assets'),{recursive:true});
+const opticalGuide='experiments/optical-link-fieldguide';
+fs.cpSync(path.join(root,opticalGuide),path.join(out,opticalGuide),{recursive:true});
+generated.push(`${opticalGuide}/index.html`,`${opticalGuide}/packaging.html`);
 for(const f of ['style.css','site.js','favicon.svg'])fs.copyFileSync(path.join(root,'src',f),path.join(out,'assets',f));
 fs.writeFileSync(path.join(out,'assets','light-study.svg'),artwork());
 const uploads=path.join(root,'content','uploads');if(fs.existsSync(uploads))fs.cpSync(uploads,path.join(out,'assets','uploads'),{recursive:true});

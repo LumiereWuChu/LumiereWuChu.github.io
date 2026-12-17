@@ -21,6 +21,15 @@
     }
   },
   {
+    "id": "optical-link-fieldguide",
+    "type": "note",
+    "date": "2026-12-17",
+    "title": {"zh": "AI 数据中心光互连实战手册", "en": "A Field Guide to Optical Interconnects for AI Data Centers"},
+    "excerpt": {"zh": "从 GPU 集群网络追到交换芯片与光纤，图解可插拔光模块、NPO、CPO，并提供 Broadcom Bailly 结构解析和光纤耦合实验。", "en": "Trace an AI cluster link from the network to switch silicon and fiber. Compare pluggable optics, NPO, and CPO, then explore Broadcom Bailly and a fiber-coupling lab."},
+    "body": {"zh": "从封装章节进入，可以比较可插拔光模块、NPO 和 CPO 中交换芯片、光引擎、激光器和光纤的布局，再通过系统和网络章节回到 GPU 集群。\n\nBailly 章节对照硬件照片与结构示意图。耦合章节包含参数扫描、仿真和实验验证流程。\n\n[查看原站的封装章节](https://optical-link-fieldguide-cn.humanesky9.chatgpt.site/packaging)", "en": "Start with packaging to see where switch silicon, optical engines, lasers, and fibers sit in each design. The system and network chapters trace those components back to the GPU cluster.\n\nThe Bailly chapter pairs hardware photographs with diagrams. The fiber-coupling lab covers parameter sweeps, simulation, and bench validation. The guide is in Chinese.\n\n[View the original packaging chapter](https://optical-link-fieldguide-cn.humanesky9.chatgpt.site/packaging)"},
+    "tags": ["Optical Interconnects", "CPO", "Silicon Photonics", "AI Infrastructure"]
+  },
+  {
     "id": "voxtract",
     "type": "note",
     "date": "2026-12-15",
