@@ -1,10 +1,5 @@
 ﻿[
-    {
-        "value":  [
-                      "archive-01.enc.json",
-                      "archive-02.enc.json"
-                  ],
-        "Count":  2
-    },
-    "archive-02.enc.json"
+  "archive-01.enc.json",
+  "archive-02.enc.json",
+  "archive-03.enc.json"
 ]
