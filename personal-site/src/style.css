@@ -136,3 +136,4 @@
 .vault-nb-md{font-size:15px;line-height:1.8;margin-bottom:14px;color:var(--ink)}
 .vault-nb-code,.vault-nb-out{background:#edf1e9;padding:14px 16px;overflow:auto;font-size:13px;line-height:1.65;margin:10px 0;border-radius:2px}
 .vault-nb-out{background:#f7f8f4;border-left:2px solid var(--green)}
+.vault-inline-entry{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
